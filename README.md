@@ -49,7 +49,7 @@ A hardened, rootless, read-only-rootfs **PairDrop** local network and WebRTC fil
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 97.6 MB, arm64: 266.3 MB` |
 | Last verified build (UTC) | `2026-11-28` |
-| GHCR mirror | `ghcr.io/dgcosenza/pairdrop@sha256:ad3bd531d9b87f741b77c7b6e7fb7fdd6a8ff2fdb1df2b1aabeac2d571992a29` |
+| GHCR mirror | `ghcr.io/dgcosenza/pairdrop@sha256:1c8bba556cd9030a7a20df47131775da08401f9464fdf7c2fd8dcb099f1bae77` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->

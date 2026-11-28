@@ -24,9 +24,9 @@
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
   "build_date": "2026-11-28",
-  "built_at_utc": "2026-11-28T18:21:55Z",
+  "built_at_utc": "2026-11-28T18:43:47Z",
   "image_digest": "",
-  "ghcr_digest": "ghcr.io/dgcosenza/pairdrop@sha256:ad3bd531d9b87f741b77c7b6e7fb7fdd6a8ff2fdb1df2b1aabeac2d571992a29",
+  "ghcr_digest": "ghcr.io/dgcosenza/pairdrop@sha256:1c8bba556cd9030a7a20df47131775da08401f9464fdf7c2fd8dcb099f1bae77",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
