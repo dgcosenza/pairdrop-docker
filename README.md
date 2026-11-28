@@ -46,8 +46,11 @@ A hardened, rootless, read-only-rootfs **PairDrop** local network and WebRTC fil
 | PairDrop | `1.11.3` |
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
+| Uncompressed size (per arch) | `amd64: 97.6 MB, arm64: 266.3 MB` |
+| Last verified build (UTC) | `2026-11-28` |
+| GHCR mirror | `ghcr.io/dgcosenza/pairdrop@sha256:ad3bd531d9b87f741b77c7b6e7fb7fdd6a8ff2fdb1df2b1aabeac2d571992a29` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
 
 ## Supported Tags
