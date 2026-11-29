@@ -93,6 +93,7 @@ jobs:
       contents: read
     outputs:
       upstream_version: ${{ steps.resolve.outputs.upstream_version }}
+      node_base: ${{ steps.resolve.outputs.node_base }}
       debian_base: ${{ steps.resolve.outputs.debian_base }}
       base_digest: ${{ steps.resolve.outputs.base_digest }}
       build_date: ${{ steps.resolve.outputs.build_date }}
@@ -122,6 +123,9 @@ jobs:
             VER="$(printf '%s' "$RELEASE_JSON" | jq -r '.tag_name // empty' | sed 's/^v//')"
           fi
           VER="${VER:-${UPSTREAM_VERSION_DEFAULT}}"
+          NODE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/node/tags/24-trixie-slim" | jq -r '.digest // empty')"
+          NODE_BASE="node:24-trixie-slim"
+          [ -n "$NODE_DIGEST" ] && NODE_BASE="${NODE_BASE}@${NODE_DIGEST}"
           BASE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" | jq -r '.digest // empty')"
           DEBIAN_BASE="debian:trixie-slim"
           [ -n "$BASE_DIGEST" ] && DEBIAN_BASE="${DEBIAN_BASE}@${BASE_DIGEST}"
@@ -141,6 +145,7 @@ jobs:
           } > upstream-changes.md
           {
             echo "upstream_version=${VER}"
+            echo "node_base=${NODE_BASE}"
             echo "debian_base=${DEBIAN_BASE}"
             echo "base_digest=${BASE_DIGEST}"
             echo "build_date=${BUILD_DATE}"
@@ -201,6 +206,7 @@ jobs:
             ${{ env.IMAGE_NAME }}:ci-candidate-${{ matrix.arch }}
           build-args: |
             PAIRDROP_VERSION=${{ needs.resolve.outputs.upstream_version }}
+            NODE_BASE=${{ needs.resolve.outputs.node_base }}
             DEBIAN_BASE=${{ needs.resolve.outputs.debian_base }}
             BUILD_DATE=${{ needs.resolve.outputs.created }}
             IMAGE_REVISION=${{ github.sha }}
@@ -349,6 +355,7 @@ jobs:
           outputs: type=image,name=ghcr.io/${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
           build-args: |
             PAIRDROP_VERSION=${{ needs.resolve.outputs.upstream_version }}
+            NODE_BASE=${{ needs.resolve.outputs.node_base }}
             DEBIAN_BASE=${{ needs.resolve.outputs.debian_base }}
             BUILD_DATE=${{ needs.resolve.outputs.created }}
             IMAGE_REVISION=${{ github.sha }}
