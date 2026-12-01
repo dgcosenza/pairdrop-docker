@@ -33,7 +33,7 @@ A hardened, rootless, read-only-rootfs **PairDrop** local network and WebRTC fil
 
 - **Docker Hub:** [`dgcosenza/pairdrop`](https://hub.docker.com/r/dgcosenza/pairdrop)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/pairdrop`](https://github.com/dgcosenza/pairdrop-docker/pkgs/container/pairdrop) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/pairdrop`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/pairdrop`](https://gitlab.com/dgcosenza/containers/container_registry/13089848) (identical signed digest)
 - **Source Repository:** [`dgcosenza/pairdrop-docker`](https://github.com/dgcosenza/pairdrop-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened, rootless, read-only-rootfs **PairDrop** local network and WebRTC fil
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/pairdrop`), **GHCR** (`ghcr.io/dgcosenza/pairdrop`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/pairdrop`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -145,6 +147,8 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/pairdrop-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/pairdrop:latest
+
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/pairdrop:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/pairdrop:latest)
 
 gh attestation verify oci://ghcr.io/dgcosenza/pairdrop:latest --owner dgcosenza
 ```
