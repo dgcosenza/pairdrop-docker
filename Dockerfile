@@ -20,26 +20,13 @@ RUN apt-get update \
     && npm install --omit=dev --no-audit --no-fund \
     && rm -rf /root/.npm
 
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG PAIRDROP_VERSION
 ARG BUILD_DATE=unknown
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/pairdrop-docker"
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="PairDrop Local File Sharing (Debian 13)" \
-      org.opencontainers.image.description="Hardened, rootless source-built multi-arch PairDrop WebRTC file sharing server on Debian 13 (trixie-slim) with 0 fixable CVEs, maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/pairdrop" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${PAIRDROP_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.licenses="GPL-3.0-only AND MIT" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.pairdrop.upstream_version="${PAIRDROP_VERSION}"
 
 RUN apt-get update \
     && apt-get -y upgrade \
@@ -60,6 +47,19 @@ COPY --from=builder --chown=1000:1000 /opt/pairdrop /opt/pairdrop
 COPY --chmod=0755 scripts/entrypoint.sh /usr/local/bin/pairdrop-entrypoint
 COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/pairdrop-healthcheck
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG PAIRDROP_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/pairdrop-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 ENV TZ=Etc/UTC \
     NODE_ENV=production \
     PORT=3000 \
@@ -75,3 +75,16 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
     CMD ["/usr/local/bin/pairdrop-healthcheck"]
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/pairdrop-entrypoint"]
+
+LABEL org.opencontainers.image.title="PairDrop Local File Sharing (Debian 13)" \
+      org.opencontainers.image.description="Hardened, rootless source-built multi-arch PairDrop WebRTC file sharing server on Debian 13 (trixie-slim) with 0 fixable CVEs, maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/pairdrop" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${PAIRDROP_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.licenses="GPL-3.0-only AND MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.pairdrop.upstream_version="${PAIRDROP_VERSION}"
