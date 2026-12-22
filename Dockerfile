@@ -18,6 +18,9 @@ RUN apt-get update \
     && git clone --depth 1 --branch "v${PAIRDROP_VERSION}" https://github.com/schlagmichdoch/PairDrop.git /opt/pairdrop \
     && rm -rf /opt/pairdrop/.git /opt/pairdrop/.github /opt/pairdrop/package-lock.json \
     && npm install --omit=dev --no-audit --no-fund \
+    && if node -e 'process.exit(JSON.parse(require("fs").readFileSync("/opt/pairdrop/node_modules/ua-parser-js/package.json","utf8")).version.startsWith("2.") ? 0 : 1)'; then \
+        sed -i 's|^import parser from "ua-parser-js";|import {UAParser} from "ua-parser-js";|; s|let ua = parser(|let ua = UAParser(|' /opt/pairdrop/server/peer.js; \
+    fi \
     && rm -rf /root/.npm
 
 FROM ${DEBIAN_BASE} AS runtime-root
