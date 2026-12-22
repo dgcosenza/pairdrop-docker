@@ -10,11 +10,9 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 ### Automated Daily Build
 - Verified components: PairDrop `1.11.5`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
-- Upstream changes:
-  - PairDrop updated from 1.11.3 to 1.11.5.
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (18 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/pairdrop@sha256:659fae3fb3b520b6d0098b6cb8ab0fce4a39c4f011f46d35585aa06ee1f566a2` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/pairdrop@sha256:8408c346699482091bcf3d7f8ee464d81540c2afebcd162f8e9de45cdd034bed` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [1.11.3] — 2026-12-21

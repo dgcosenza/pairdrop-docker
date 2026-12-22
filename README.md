@@ -52,14 +52,11 @@ A hardened, rootless, read-only-rootfs **PairDrop** local network and WebRTC fil
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 98.0 MB, arm64: 263.1 MB` |
 | Last verified build (UTC) | `2026-12-22` |
-| Published multi-arch digest | `dgcosenza/pairdrop@sha256:659fae3fb3b520b6d0098b6cb8ab0fce4a39c4f011f46d35585aa06ee1f566a2` |
-| GHCR mirror | `ghcr.io/dgcosenza/pairdrop@sha256:659fae3fb3b520b6d0098b6cb8ab0fce4a39c4f011f46d35585aa06ee1f566a2` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pairdrop@sha256:659fae3fb3b520b6d0098b6cb8ab0fce4a39c4f011f46d35585aa06ee1f566a2` |
+| Published multi-arch digest | `dgcosenza/pairdrop@sha256:8408c346699482091bcf3d7f8ee464d81540c2afebcd162f8e9de45cdd034bed` |
+| GHCR mirror | `ghcr.io/dgcosenza/pairdrop@sha256:8408c346699482091bcf3d7f8ee464d81540c2afebcd162f8e9de45cdd034bed` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/pairdrop@sha256:8408c346699482091bcf3d7f8ee464d81540c2afebcd162f8e9de45cdd034bed` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (18 upstream-unfixed) |
-
-**Recent upstream changes:**
-- PairDrop updated from 1.11.3 to 1.11.5.
 <!-- versions:end -->
 
 ## Supported Tags
